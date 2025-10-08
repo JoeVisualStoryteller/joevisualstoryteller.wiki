@@ -8,6 +8,7 @@
 git fetch --all
 npm install
 code .
+```bash
 
 ### Development Process
 
