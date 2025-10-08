@@ -3,8 +3,8 @@
 ## 🎯 Daily Routine
 
 ### Morning Setup
-    ```bash
-    # My typical morning startup sequence
+
+# My typical morning startup sequence
     git fetch --all
     npm install
     code .
