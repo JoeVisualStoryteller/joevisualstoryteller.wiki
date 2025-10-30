@@ -6,7 +6,7 @@
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px; width: 120px;">Occupation</th>
-    <td style="padding: 5px;">Full-Stack Developer</td>
+    <td style="padding: 5px;">AI Systems Engineer</td>
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px;">Specialization</th>
