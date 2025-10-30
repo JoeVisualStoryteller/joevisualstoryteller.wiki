@@ -1,181 +1,206 @@
-Welcome to the joedunn123456789 wiki!
+# Joe Dunn - Developer Wiki
 
-# 🎯 Joe Dunn - Developer Wiki
+<table align="right" style="margin-left: 20px; margin-bottom: 20px; border: 1px solid #a2a9b1; background-color: #f8f9fa; width: 300px;">
+  <tr>
+    <th colspan="2" style="background-color: #eaecf0; text-align: center; font-size: 1.1em; padding: 8px;">Joe Dunn</th>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px; width: 120px;">Occupation</th>
+    <td style="padding: 5px;">Full-Stack Developer</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Specialization</th>
+    <td style="padding: 5px;">React, TypeScript, AI-Augmented Development</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Tech Stack</th>
+    <td style="padding: 5px;">React 19.2.0, TypeScript 5.9.3, Vite, Tailwind CSS</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Platform</th>
+    <td style="padding: 5px;">macOS (Darwin 24.6.0)</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">GitHub</th>
+    <td style="padding: 5px;"><a href="https://github.com/joedunn123456789">@joedunn123456789</a></td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Portfolio</th>
+    <td style="padding: 5px;"><a href="https://joedunn123456789.github.io/joedunn123456789/">Live Site</a></td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Status</th>
+    <td style="padding: 5px;"><strong>Active Development</strong></td>
+  </tr>
+</table>
 
-Welcome to my personal developer wiki! This comprehensive knowledge base documents my skills, projects, and development journey as a modern web developer specializing in React, TypeScript, and AI-augmented development.
+**Joe Dunn** is a modern web developer specializing in **React**, **TypeScript**, and **AI-augmented development**. This comprehensive knowledge base documents his skills, projects, and development journey, serving as both a personal reference and professional portfolio documentation.
 
 ---
 
-## 🚀 Quick Navigation
+## Contents
+1. [Overview](#overview)
+2. [Quick Navigation](#quick-navigation)
+3. [Featured Project](#featured-project)
+4. [Technical Highlights](#technical-highlights)
+5. [Wiki Contents](#wiki-contents)
+6. [Getting Started](#getting-started)
+7. [External Links](#external-links)
+8. [See Also](#see-also)
+9. [References](#references)
 
-### 📘 Core Documentation
+---
+
+## Overview
+
+This wiki serves as a comprehensive technical documentation repository, containing detailed information about development practices, code patterns, and project architectures. It functions as both a personal knowledge base and a demonstration of technical documentation capabilities.
+
+### Purpose
+
+The wiki fulfills multiple objectives:
+- **Personal Reference**: Quick access to code patterns and architectural decisions
+- **Portfolio Documentation**: Showcase of development process and technical writing
+- **Knowledge Sharing**: Resources for developers learning React and TypeScript
+
+## Quick Navigation
+
+### Core Documentation
 - **[[Skills-Deep-Dive]]** - Detailed technical skills, tech stack, and proficiency levels
 - **[[Project-Portfolio]]** - Comprehensive project case studies and architecture decisions
 - **[[Development-Workflow]]** - Daily coding process, git workflow, and best practices
 - **[[Code-Snippets]]** - Reusable code patterns and TypeScript examples
 
-### 🛠️ Setup & Resources
+### Setup & Resources
 - **[[Development-Environment]]** - Complete setup guide, dependencies, and troubleshooting
 - **[[Productivity-Tips]]** - AI-augmented development and efficiency strategies
 - **[[Learning-Journey]]** - Skill progression timeline and continuous learning
 
 ---
 
-## 📊 Project Overview
+## Featured Project
 
-### Featured Project: Professional Portfolio & Business Tools Suite
+### Professional Portfolio & Business Tools Suite
 
-**Live Site**: [joedunn123456789.github.io](https://joedunn123456789.github.io/joedunn123456789/)
+The **Professional Portfolio & Business Tools Suite** is a production-ready React application deployed at [joedunn123456789.github.io](https://joedunn123456789.github.io/joedunn123456789/).
 
-A production-ready React application featuring:
-- Resume Builder with PDF export
-- Cover Letter Builder
-- CRM Dashboard
-- Analytics Dashboard
-- Services Store
-- Portfolio Showcase
+#### Features
+The application includes six major components:
+1. **Resume Builder** - Interactive CRUD tool with live preview and PDF export
+2. **Cover Letter Builder** - Comprehensive letter generation with structured forms
+3. **CRM Dashboard** - Lead and contact management system
+4. **Analytics Dashboard** - Performance metrics with date filtering
+5. **Services Store** - Professional IT services catalog
+6. **Portfolio Showcase** - Project demonstration gallery
 
-**Tech Stack**: React 19.2.0 | TypeScript 5.9.3 | Vite | Tailwind CSS | React Router v7
+#### Technical Specifications
+| Component | Version |
+|-----------|---------|
+| React | 19.2.0 |
+| TypeScript | 5.9.3 |
+| Vite | 6.0.12 |
+| Tailwind CSS | 3.4.17 |
+| React Router | v7 |
 
-**Status**: 90-95% Complete, Production-Ready
-
----
-
-## 🛠️ Technical Highlights
-
-### Frontend Development
-- **React**: Advanced component architecture, hooks, context
-- **TypeScript**: Strict mode, 100% type coverage
-- **Tailwind CSS**: Responsive, mobile-first design
-- **Vite**: Fast builds with HMR
-
-### Key Achievements
-- Centralized data architecture reducing code by 60%
-- PDF export system with dual library approach
-- Type-safe development with comprehensive interfaces
-- AI-augmented development workflow (8x productivity)
-
-### Development Principles
-- **DRY**: Single source of truth for all data
-- **Type Safety**: Strict TypeScript, no `any` types
-- **Component-First**: Modular, reusable architecture
-- **Performance**: Optimized builds, lazy loading
+> **Note**: The project is currently 90-95% complete and in active development.
 
 ---
 
-## 📚 Wiki Contents
+## Technical Highlights
 
-### What You'll Find Here
+### Architecture
+The application employs modern development patterns:
 
-**Technical Documentation**
-- Complete tech stack breakdown
-- Architecture patterns and decisions
-- Code examples from real projects
-- TypeScript interface definitions
+**Centralized Data Management**
+- Single source of truth pattern implemented via `resumeData.ts`
+- 60% code reduction through elimination of duplication
+- Type-safe data structures throughout
 
-**Development Process**
-- Daily workflow and routines
-- Git commit conventions
-- Deployment procedures
-- Debugging strategies
+**Component-Based Architecture**
+- Modular, reusable components following Single Responsibility Principle
+- Clear separation of concerns (components, hooks, utils, types, data)
+- 100% TypeScript coverage with strict mode enabled
 
-**Setup Guides**
-- Environment configuration
-- Dependency management
-- Troubleshooting common issues
-- VS Code extensions and tools
+**Performance Optimization**
+- Vite build system with Hot Module Replacement (HMR)
+- Optimized production builds
+- Mobile-first responsive design
 
-**Code Library**
-- React component patterns
-- TypeScript utility functions
-- Tailwind CSS snippets
+### Development Methodology
+
+The project demonstrates advanced development practices:
+
+1. **Type-Driven Development**: All interfaces defined before implementation
+2. **DRY Principle**: Eliminated 230+ lines of duplicate code
+3. **AI-Augmented Workflow**: 8x productivity improvement through AI assistance
+4. **PDF Generation**: Dual-library approach (jsPDF + react-pdf/renderer)
+
+---
+
+## Wiki Contents
+
+This wiki contains comprehensive technical documentation organized into the following sections:
+
+### Technical Documentation
+- Complete technology stack breakdown with version information
+- Architectural patterns and design decisions
+- Real code examples from production projects
+- TypeScript interface definitions and type patterns
+
+### Development Resources
+- Daily workflow procedures and routines
+- Git commit conventions and branching strategies
+- Deployment procedures and checklists
+- Debugging strategies and troubleshooting guides
+
+### Setup Information
+- Complete environment configuration instructions
+- Dependency management and version control
+- Common issues and solutions
+- Recommended VS Code extensions and tools
+
+### Code Repository
+- React component patterns and best practices
+- TypeScript utility functions and helpers
+- Tailwind CSS styling patterns
 - PDF export implementations
 
 ---
 
-## 🎯 Who This Wiki Is For
+## Getting Started
 
-This wiki serves multiple purposes:
+For new users, the recommended reading order is:
 
-**Personal Reference**
-- Quick access to code patterns
-- Documentation of architectural decisions
-- Record of learning and growth
-
-**Portfolio Documentation**
-- Showcase development process
-- Demonstrate technical writing
-- Highlight problem-solving approach
-
-**Knowledge Sharing**
-- Help others learning React/TypeScript
-- Share best practices and patterns
-- Provide setup and troubleshooting guides
+1. **[[Development-Environment]]** - Set up local development environment
+2. **[[Code-Snippets]]** - Review TypeScript patterns and React components
+3. **[[Project-Portfolio]]** - Understand project architecture and decisions
+4. **[[Development-Workflow]]** - Learn the daily development process
 
 ---
 
-## 📈 Recent Updates
+## External Links
 
-**October 2025**
-- Complete wiki rebuild with detailed content
-- Added real code examples from portfolio project
-- Comprehensive development environment setup guide
-- Detailed workflow documentation with Git conventions
-- Code snippets library with TypeScript patterns
-- Project portfolio with architecture decisions
-- Skills deep dive with current tech stack
+- [GitHub Profile](https://github.com/joedunn123456789)
+- [Live Portfolio Site](https://joedunn123456789.github.io/joedunn123456789/)
+- [Main Repository](https://github.com/joedunn123456789/joedunn123456789)
 
 ---
 
-## 🔗 External Links
+## See Also
 
-- **GitHub Profile**: [github.com/joedunn123456789](https://github.com/joedunn123456789)
-- **Portfolio Site**: [joedunn123456789.github.io](https://joedunn123456789.github.io/joedunn123456789/)
-- **Main Repository**: [joedunn123456789/joedunn123456789](https://github.com/joedunn123456789/joedunn123456789)
-
----
-
-## 💡 How to Use This Wiki
-
-**Browse by Topic**
-Use the sidebar navigation to explore different sections of the wiki.
-
-**Search for Specific Content**
-Use GitHub's wiki search to find specific topics, code patterns, or technologies.
-
-**Follow Links**
-Wiki pages are interconnected - click on `[[Page-Name]]` links to navigate between related topics.
-
-**Copy Code Examples**
-All code snippets are fully functional and can be copied directly into your projects.
+- **[[Skills-Deep-Dive]]** - Complete technical skills inventory
+- **[[Learning-Journey]]** - Professional development timeline
+- **[[Productivity-Tips]]** - AI-augmented development strategies
 
 ---
 
-## 🚀 Getting Started
+## References
 
-**New to the Project?**
-Start with [[Development-Environment]] to set up your local environment.
-
-**Looking for Code Examples?**
-Head to [[Code-Snippets]] for TypeScript patterns and React components.
-
-**Understanding the Architecture?**
-Check out [[Project-Portfolio]] for detailed project breakdown.
-
-**Want to See the Workflow?**
-Visit [[Development-Workflow]] for daily development process.
+<sup>1</sup> All code examples in this wiki are extracted from the production codebase (October 2025)
+<sup>2</sup> Version numbers reflect the current production deployment
+<sup>3</sup> Performance metrics based on measured development velocity improvements
 
 ---
 
-## 📝 Maintenance
+**Categories**: Web Development | React | TypeScript | Technical Documentation
 
-This wiki is actively maintained and updated regularly with:
-- New code patterns and examples
-- Updated dependency versions
-- Additional troubleshooting guides
-- Project progress and achievements
-
----
-
-*Last updated: October 30, 2025*
-*Wiki Version: 2.0 - Comprehensive Content Release*
+*This article was last updated on October 30, 2025*

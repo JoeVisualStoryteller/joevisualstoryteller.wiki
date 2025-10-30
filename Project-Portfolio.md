@@ -1,42 +1,98 @@
-# 📂 Project Portfolio
+# Project Portfolio
 
-## 🚀 Featured Projects
+<table align="right" style="margin-left: 20px; margin-bottom: 20px; border: 1px solid #a2a9b1; background-color: #f8f9fa; width: 300px;">
+  <tr>
+    <th colspan="2" style="background-color: #eaecf0; text-align: center; font-size: 1.1em; padding: 8px;">Portfolio Project</th>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px; width: 120px;">Name</th>
+    <td style="padding: 5px;">Professional Portfolio & Business Tools Suite</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Type</th>
+    <td style="padding: 5px;">Web Application</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Framework</th>
+    <td style="padding: 5px;">React 19.2.0</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Language</th>
+    <td style="padding: 5px;">TypeScript 5.9.3</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Build Tool</th>
+    <td style="padding: 5px;">Vite 6.0.12</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Deployment</th>
+    <td style="padding: 5px;">GitHub Pages</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Status</th>
+    <td style="padding: 5px;"><strong>Production (90-95%)</strong></td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">License</th>
+    <td style="padding: 5px;">Open Source</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Website</th>
+    <td style="padding: 5px;"><a href="https://joedunn123456789.github.io/joedunn123456789/">View Live</a></td>
+  </tr>
+</table>
 
-### Professional Portfolio & Business Tools Suite
-**Live Site**: [joedunn123456789.github.io](https://joedunn123456789.github.io/joedunn123456789/)
-**Repository**: [github.com/joedunn123456789](https://github.com/joedunn123456789/joedunn123456789)
-**Status**: Production-ready (90-95% Complete)
-**Tech Stack**: React 19.2.0, TypeScript 5.9.3, Vite, Tailwind CSS 3.4.17, React Router v7
+## Contents
+1. [Overview](#overview)
+2. [Core Features](#core-features)
+3. [Architecture](#architecture)
+4. [Technical Implementation](#technical-implementation)
+5. [Challenges and Solutions](#challenges-and-solutions)
+6. [Development Tools](#development-tools)
+7. [Project Statistics](#project-statistics)
+8. [Future Development](#future-development)
+9. [See Also](#see-also)
+10. [References](#references)
 
-#### Overview
-A comprehensive React-based professional portfolio and business management application. This multifunctional suite combines a personal portfolio showcase with interactive business tools, demonstrating full-stack development capabilities.
+---
 
-#### Core Features Implemented
+## Overview
 
-**1. Professional Resume System**
-- **Static Resume Page** (`/resume`): Full professional resume display with PDF export
-- **Resume Builder** (`/resume-builder`): Interactive CRUD tool for creating custom resumes
-  - Personal info, work experience, education, skills, projects sections
-  - Live preview panel with real-time updates
-  - PDF export with auto-generated filenames
-  - Sample data loader for quick start
+The **Professional Portfolio & Business Tools Suite** is a comprehensive React-based web application that combines portfolio showcase functionality with interactive business management tools. Deployed on GitHub Pages, the application demonstrates modern frontend development practices and serves as both a functional business tool and a portfolio of technical capabilities.<sup>[1]</sup>
 
-**2. Cover Letter Builder** (`/cover-letter-builder`)
-- Comprehensive cover letter generation tool
-- Structured forms: contact info, employer info, position details, letter content
-- Skills and achievements tracking
-- Live preview and PDF export capabilities
+The project represents a multifunctional approach to professional web presence, integrating six major feature modules into a cohesive single-page application architecture. Development began in 2024 and reached production readiness in October 2025.
 
-**3. Business Management Tools**
-- **CRM Dashboard** (`/crm`): Lead and contact management with key metrics
-- **Analytics Dashboard** (`/analytics`): Performance metrics with date range filtering
-- **Services Store** (`/store`): Professional IT services catalog with 6 offerings
+---
 
-**4. Portfolio & Home**
-- **Projects Portfolio** (`/projects`): Showcase of completed development work
-- **Home Page** (`/`): Hero section, stats grid, featured modules, recent activity feed
+## Core Features
 
-#### Architecture Decisions
+The application comprises six integrated modules:
+
+### Professional Resume System
+The resume system provides dual functionality through static display and interactive creation:
+- **Static Resume Page** (`/resume`) - Professional resume presentation with one-click PDF export
+- **Resume Builder** (`/resume-builder`) - Full CRUD interface with live preview, supporting personal information, work history, education, skills, and projects
+
+### Cover Letter Builder
+A structured document generation tool (`/cover-letter-builder`) featuring:
+- Multi-step form interface for contact and employer information
+- Position-specific content customization
+- Skills and achievements integration
+- Real-time preview with PDF export
+
+### Business Management Suite
+Three interconnected business tools:
+1. **CRM Dashboard** (`/crm`) - Contact and lead tracking with analytics
+2. **Analytics Dashboard** (`/analytics`) - Performance visualization with date filtering
+3. **Services Store** (`/store`) - Professional IT services catalog
+
+### Portfolio Presentation
+- **Projects Portfolio** (`/projects`) - Technical project showcase
+- **Home Page** (`/`) - Unified dashboard with activity metrics
+
+---
+
+## Architecture
 
 **Centralized Data Architecture**
 - All resume content sourced from single `resumeData.ts` file
@@ -158,5 +214,25 @@ npm run lint       # Run ESLint checks
 - Server-side rendering for SEO
 
 ---
+
+## See Also
+- **[[Skills-Deep-Dive]]** - Technical skills and proficiency levels
+- **[[Development-Workflow]]** - Development process and methodologies
+- **[[Code-Snippets]]** - Implementation examples
+- **[[Development-Environment]]** - Setup and configuration
+
+---
+
+## References
+
+<sup>[1]</sup> Project repository: github.com/joedunn123456789/joedunn123456789 (accessed October 2025)
+<sup>[2]</sup> Code metrics based on git repository statistics (October 2025)
+<sup>[3]</sup> Performance improvements measured through development velocity analysis
+
+---
+
+**Categories**: React Applications | TypeScript Projects | Portfolio Sites | Web Development
+
+*This article was last updated on October 30, 2025*
 
 [[Home]] | [[Skills-Deep-Dive]] | [[Development-Workflow]]

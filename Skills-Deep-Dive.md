@@ -1,4 +1,52 @@
-# 🛠️ Technical Skills Deep Dive
+# Technical Skills Deep Dive
+
+<table align="right" style="margin-left: 20px; margin-bottom: 20px; border: 1px solid #a2a9b1; background-color: #f8f9fa; width: 300px;">
+  <tr>
+    <th colspan="2" style="background-color: #eaecf0; text-align: center; font-size: 1.1em; padding: 8px;">Technical Proficiency</th>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px; width: 120px;">Primary Stack</th>
+    <td style="padding: 5px;">React, TypeScript, Tailwind CSS</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Experience Level</th>
+    <td style="padding: 5px;">Advanced Frontend Development</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Specialization</th>
+    <td style="padding: 5px;">Type-Safe React Applications</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Build Tools</th>
+    <td style="padding: 5px;">Vite, ESLint, npm</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Methodology</th>
+    <td style="padding: 5px;">AI-Augmented Development</td>
+  </tr>
+  <tr>
+    <th style="text-align: right; padding: 5px;">Type Coverage</th>
+    <td style="padding: 5px;"><strong>100% TypeScript</strong></td>
+  </tr>
+</table>
+
+## Contents
+1. [Overview](#overview)
+2. [Frontend Development](#frontend-development)
+3. [Libraries and Tools](#libraries-and-tools)
+4. [System Administration](#system-administration)
+5. [Development Methodologies](#development-methodologies)
+6. [Skill Progression](#skill-progression)
+7. [Continuous Learning](#continuous-learning)
+8. [See Also](#see-also)
+
+---
+
+## Overview
+
+This article provides a comprehensive inventory of technical skills, proficiency levels, and areas of expertise. Skills are organized by domain and include specific version numbers, experience levels, and practical applications from production projects.
+
+---
 
 ## Frontend Development
 
@@ -202,5 +250,17 @@
 - Testing & QA automation
 
 ---
+
+## See Also
+- **[[Project-Portfolio]]** - Application of skills in production projects
+- **[[Development-Workflow]]** - Daily application of technical skills
+- **[[Code-Snippets]]** - Code examples demonstrating proficiency
+- **[[Development-Environment]]** - Tools and configuration
+
+---
+
+**Categories**: Web Development | Programming Languages | Software Engineering | Technical Skills
+
+*This article was last updated on October 30, 2025*
 
 [[Home]] | [[Project-Portfolio]] | [[Development-Workflow]]
