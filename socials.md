@@ -16,6 +16,7 @@
 ## Content & Media
 - **YouTube**: https://www.youtube.com/channel/UCJZKcYi-OTqdWRm_KKvSZ3A
 - **TikTok**: https://www.tiktok.com/@joe696969696969
+- **Sora**: https://sora.chatgpt.com/profile/joe12345678901
 - **Twitch**:
 - **Medium**:
 - **Dev.to**:
