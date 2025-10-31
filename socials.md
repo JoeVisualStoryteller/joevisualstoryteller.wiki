@@ -2,7 +2,7 @@
 
 ## Professional Networks
 - **LinkedIn**: https://www.linkedin.com/in/JoeVisualStoryteller/
-- **GitHub**:
+- **GitHub**: https://github.com/joedunn123456789
 - **Stack Overflow**:
 
 ## Social Platforms
