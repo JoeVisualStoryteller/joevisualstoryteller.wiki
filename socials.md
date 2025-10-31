@@ -14,7 +14,7 @@
 - **Mastodon**:
 
 ## Content & Media
-- **YouTube**:
+- **YouTube**: https://www.youtube.com/channel/UCJZKcYi-OTqdWRm_KKvSZ3A
 - **TikTok**:
 - **Twitch**:
 - **Medium**:
