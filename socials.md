@@ -7,7 +7,6 @@
 
 ## Social Platforms
 - **Twitter/X**:
-- **Facebook**:
 - **Instagram**:
 
 ## Content & Media
@@ -15,13 +14,10 @@
 - **TikTok**: https://www.tiktok.com/@joe696969696969
 - **Sora**: https://sora.chatgpt.com/profile/joe12345678901
 - **Twitch**:
-- **Medium**:
-- **Dev.to**:
+- **Kick**:
 
 ## Communication
 - **Discord**:
-- **Slack**:
-- **Telegram**:
 
 ## Other
 - **Reddit**:
