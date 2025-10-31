@@ -9,9 +9,6 @@
 - **Twitter/X**:
 - **Facebook**:
 - **Instagram**:
-- **Threads**:
-- **Bluesky**:
-- **Mastodon**:
 
 ## Content & Media
 - **YouTube**: https://www.youtube.com/channel/UCJZKcYi-OTqdWRm_KKvSZ3A
