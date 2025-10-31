@@ -1,7 +1,7 @@
 # Social Media Accounts
 
 ## Professional Networks
-- **LinkedIn**:
+- **LinkedIn**: https://www.linkedin.com/in/JoeVisualStoryteller/
 - **GitHub**:
 - **Stack Overflow**:
 
