@@ -15,7 +15,7 @@
 
 ## Content & Media
 - **YouTube**: https://www.youtube.com/channel/UCJZKcYi-OTqdWRm_KKvSZ3A
-- **TikTok**:
+- **TikTok**: https://www.tiktok.com/@joe696969696969
 - **Twitch**:
 - **Medium**:
 - **Dev.to**:
