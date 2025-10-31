@@ -182,6 +182,7 @@ For new users, the recommended reading order is:
 - [GitHub Profile](https://github.com/joedunn123456789)
 - [Live Portfolio Site](https://joedunn123456789.github.io/joedunn123456789/)
 - [Main Repository](https://github.com/joedunn123456789/joedunn123456789)
+- **[[socials]]** - Social media accounts and online presence
 
 ---
 

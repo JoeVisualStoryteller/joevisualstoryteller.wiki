@@ -1,0 +1,35 @@
+# Social Media Accounts
+
+## Professional Networks
+- **LinkedIn**:
+- **GitHub**:
+- **Stack Overflow**:
+
+## Social Platforms
+- **Twitter/X**:
+- **Facebook**:
+- **Instagram**:
+- **Threads**:
+- **Bluesky**:
+- **Mastodon**:
+
+## Content & Media
+- **YouTube**:
+- **TikTok**:
+- **Twitch**:
+- **Medium**:
+- **Dev.to**:
+
+## Communication
+- **Discord**:
+- **Slack**:
+- **Telegram**:
+
+## Other
+- **Reddit**:
+- **Pinterest**:
+
+---
+
+## Notes
+Add any additional notes about your social media presence here.
