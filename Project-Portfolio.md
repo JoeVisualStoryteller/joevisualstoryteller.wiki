@@ -38,7 +38,7 @@
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px;">Website</th>
-    <td style="padding: 5px;"><a href="https://joedunn123456789.github.io/joedunn123456789/">View Live</a></td>
+    <td style="padding: 5px;"><a href="https://joevisualstoryteller.github.io/joevisualstoryteller/">View Live</a></td>
   </tr>
 </table>
 
@@ -179,7 +179,7 @@ npm run lint       # Run ESLint checks
 
 ### GitHub Pages Deployment
 - Automated deployment via `gh-pages` package
-- Base path configuration: `/joedunn123456789/`
+- Base path configuration: `/joevisualstoryteller/`
 - CI/CD ready architecture
 
 ---
@@ -225,7 +225,7 @@ npm run lint       # Run ESLint checks
 
 ## References
 
-<sup>[1]</sup> Project repository: github.com/joedunn123456789/joedunn123456789 (accessed October 2025)
+<sup>[1]</sup> Project repository: github.com/joevisualstoryteller/joevisualstoryteller (accessed October 2025)
 <sup>[2]</sup> Code metrics based on git repository statistics (October 2025)
 <sup>[3]</sup> Performance improvements measured through development velocity analysis
 

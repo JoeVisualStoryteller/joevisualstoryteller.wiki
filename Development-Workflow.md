@@ -8,7 +8,7 @@ My typical morning startup sequence:
 
 ```bash
 # Navigate to project directory
-cd ~/Documents/Github/joedunn123456789
+cd ~/Documents/Github/joevisualstoryteller
 
 # Check Git status and fetch latest changes
 git status
@@ -191,7 +191,7 @@ npm run preview
 npm run deploy
 
 # 4. Verify live site
-# Visit: https://joedunn123456789.github.io/joedunn123456789/
+# Visit: https://joevisualstoryteller.github.io/joevisualstoryteller/
 ```
 
 ### Post-Deployment

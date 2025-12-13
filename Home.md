@@ -22,11 +22,11 @@
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px;">GitHub</th>
-    <td style="padding: 5px;"><a href="https://github.com/joedunn123456789">@joedunn123456789</a></td>
+    <td style="padding: 5px;"><a href="https://github.com/joevisualstoryteller">@joevisualstoryteller</a></td>
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px;">Portfolio</th>
-    <td style="padding: 5px;"><a href="https://joedunn123456789.github.io/joedunn123456789/">Live Site</a></td>
+    <td style="padding: 5px;"><a href="https://joevisualstoryteller.github.io/joevisualstoryteller/">Live Site</a></td>
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px;">Status</th>
@@ -81,7 +81,7 @@ The wiki fulfills multiple objectives:
 
 ### Professional Portfolio & Business Tools Suite
 
-The **Professional Portfolio & Business Tools Suite** is a production-ready React application deployed at [joedunn123456789.github.io](https://joedunn123456789.github.io/joedunn123456789/).
+The **Professional Portfolio & Business Tools Suite** is a production-ready React application deployed at [joevisualstoryteller.github.io](https://joevisualstoryteller.github.io/joevisualstoryteller/).
 
 #### Features
 The application includes six major components:
@@ -179,9 +179,9 @@ For new users, the recommended reading order is:
 
 ## External Links
 
-- [GitHub Profile](https://github.com/joedunn123456789)
-- [Live Portfolio Site](https://joedunn123456789.github.io/joedunn123456789/)
-- [Main Repository](https://github.com/joedunn123456789/joedunn123456789)
+- [GitHub Profile](https://github.com/joevisualstoryteller)
+- [Live Portfolio Site](https://joevisualstoryteller.github.io/joevisualstoryteller/)
+- [Main Repository](https://github.com/joevisualstoryteller/joevisualstoryteller)
 - **[[socials]]** - Social media accounts and online presence
 
 ---

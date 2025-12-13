@@ -11,8 +11,8 @@
 ### Workspace Organization
 ```
 ~/Documents/Github/
-├── joedunn123456789/        # Main portfolio project
-├── joedunn123456789_wiki/   # GitHub Wiki documentation
+├── joevisualstoryteller/        # Main portfolio project
+├── joevisualstoryteller_wiki/   # GitHub Wiki documentation
 └── CS50AI/                  # Learning projects
 ```
 
@@ -101,8 +101,8 @@
 #### 1. Clone Repository
 ```bash
 cd ~/Documents/Github
-git clone https://github.com/joedunn123456789/joedunn123456789.git
-cd joedunn123456789
+git clone https://github.com/joevisualstoryteller/joevisualstoryteller.git
+cd joevisualstoryteller
 ```
 
 #### 2. Install Dependencies
@@ -126,12 +126,12 @@ Expected output:
 ```
 VITE v6.0.12  ready in XXX ms
 
-➜  Local:   http://localhost:5173/joedunn123456789/
+➜  Local:   http://localhost:5173/joevisualstoryteller/
 ➜  Network: use --host to expose
 ```
 
 #### 4. Verify Setup
-Open browser to `http://localhost:5173/joedunn123456789/`
+Open browser to `http://localhost:5173/joevisualstoryteller/`
 - Home page should load
 - Navigation should work
 - No console errors
@@ -170,7 +170,7 @@ cd src
 cd src/components
 
 # Return to project root
-cd ~/Documents/Github/joedunn123456789
+cd ~/Documents/Github/joevisualstoryteller
 ```
 
 ---
@@ -226,9 +226,9 @@ cd ~/Documents/Github/joedunn123456789
 ## 📝 Environment Variables
 
 ### GitHub Pages Configuration
-- **Base URL**: `/joedunn123456789/`
-- **Repository**: `https://github.com/joedunn123456789/joedunn123456789`
-- **Live Site**: `https://joedunn123456789.github.io/joedunn123456789/`
+- **Base URL**: `/joevisualstoryteller/`
+- **Repository**: `https://github.com/joevisualstoryteller/joevisualstoryteller`
+- **Live Site**: `https://joevisualstoryteller.github.io/joevisualstoryteller/`
 
 ### Local Development
 - Development server runs on `http://localhost:5173`
