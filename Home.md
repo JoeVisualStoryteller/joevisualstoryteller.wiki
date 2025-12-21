@@ -74,6 +74,7 @@ The wiki fulfills multiple objectives:
 - **[[Development-Environment]]** - Complete setup guide, dependencies, and troubleshooting
 - **[[Productivity-Tips]]** - AI-augmented development and efficiency strategies
 - **[[Learning-Journey]]** - Skill progression timeline and continuous learning
+- **[[Sora-Prompting-Guide]]** - Lessons learned and best practices for AI video generation
 
 ---
 
