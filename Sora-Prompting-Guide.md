@@ -150,6 +150,288 @@ This is how people get consistent characters today, even if they don't say it pu
 
 ---
 
+### Lesson 3: Feature-Film Workflow — Professional Pipeline for Long-Form Narratives
+
+**The Reality**: Sora is built for short clips (10-25s) with synchronized audio. A feature-length film is modular: generate many clips, refine them, assemble them in an NLE (DaVinci Resolve, Premiere, Final Cut).
+
+**The Professional Approach**: Treat Sora like a virtual film crew. Success or failure happens in preproduction.
+
+---
+
+#### Phase 1: Preproduction (Where Features Are Won or Lost)
+
+Create these deliverables **before generating footage**:
+
+**1. Story Foundation**
+- Logline + Theme + Genre promise (one sentence each—stabilizes tone during iteration)
+- 3-Act or 5-Act beat sheet:
+  - Act 1: Setup, Inciting Incident, 1st Turning Point
+  - Act 2: Promise of premise, Midpoint, Bad Guys Close In
+  - Act 3: All Is Lost, Climax, Resolution
+
+**2. Character Arc Bible (Multi-Character)**
+
+For each major character, define:
+- Want / Need
+- Lie / Wound (what they believe that's wrong)
+- External strategy vs internal truth
+- Relationship arc with other leads
+- **Signature actions** (repeatable physical behaviors for visual consistency)
+- Magic relationship (source, cost, limitations)
+
+**3. World + Magic Bible (Rule-Based)**
+
+Professional magic is consistent and costly:
+- **What triggers magic**: Emotion, gesture, words, artifact
+- **What magic can't do**: Clear limitations
+- **Cost**: Fatigue, physical toll, environmental consequence
+- **Visual language**: Subtle motifs, not fireworks every time
+
+This "locked bible" approach keeps tone stable and prevents descriptor drift mid-project.
+
+---
+
+#### Phase 2: Consistency System
+
+Sora consistency is an **authoring discipline problem**—phrasing drift causes identity drift.
+
+**A. Lock Your Character Descriptors (Non-Negotiable)**
+
+Create a Character Lock Block (2-6 lines per character):
+
+```
+Character A: [exact description]
+Character B: [exact description]
+Do not change faces, hair, age, body type, or wardrobe unless explicitly stated as a story change.
+```
+
+**Rules**:
+- Paste once per prompt (or per storyboard segment)
+- Reuse **exact same** nouns/adjectives every time
+- Avoid piling new traits ("now with a scar," "now taller") unless it's a deliberate tracked change
+- Prefer behavior consistency (posture, mannerisms) over appearance over-description
+
+**B. Keep Motion Simple**
+
+One clear camera move + one clear subject action per shot.
+
+Write actions in counts/beats:
+```
+Actions:
+- Beat 1 (0-3s): Takes four steps forward
+- Beat 2 (3-7s): Pauses at window
+- Beat 3 (7-10s): Turns in final second
+```
+
+**C. Use Storyboard Spacing**
+
+Leave breathing room between storyboard cards—tight spacing increases hard cuts.
+
+**D. Characters Feature Limitations**
+
+The Sora app supports character tagging, but important constraints:
+- Maximum **two characters per video** for tagged characters
+- For feature filmmaking with larger casts, rely on locked descriptor blocks and careful shot design
+
+---
+
+#### Phase 3: Scene Engineering — Emotion + Action + Magic (Every Scene)
+
+Don't add "a spell every scene"—design magic as either **active** (visible effect) or **latent** (cost, motif, consequence, restraint).
+
+**The E-A-M Tri-Beat** (copy into your workflow):
+
+For every scene, write:
+
+1. **Emotion shift (internal)**: "What changes inside the character from start → end?"
+2. **Action beat (external)**: "What physically happens that expresses that emotion?"
+3. **Magic beat (rule-based)**: "What supernatural element appears—and what does it cost or change?"
+
+**Example** (10-15s clip):
+- Emotion: Fear becomes resolve
+- Action: Hand stops trembling, weapon is raised
+- Magic: Sigils ignite briefly, nearby candles dim (cost: temperature drops, breath visible)
+
+This keeps magic integrated with performance, not pasted on.
+
+---
+
+#### Phase 4: Prompt Architecture That Scales
+
+**Professional Prompt Structure Template**:
+
+```
+STYLE (LOCKED FOR FILM):
+Ultra-realistic cinematic [genre]. Grounded performances, restrained camera movement
+(slow push-ins, controlled pans), natural lighting, realistic physics. Minimal VFX;
+magic is subtle and consequential. Color anchors: [choose 3-5].
+
+CHARACTER LOCK (PASTE VERBATIM EVERY TIME):
+[Character A locked descriptor]
+[Character B locked descriptor]
+Do not change faces, hair, age, body type, or wardrobe unless explicitly stated.
+
+SCENE CONTINUITY:
+Scene: [Act/Scene number]. Location: [place]. Time: [dusk/night]. Weather: [condition].
+Wardrobe/Props/Injuries: [bullet list].
+
+EMOTION (VISIBLE CUES):
+[2-3 sentences of micro-acting direction]
+
+ACTIONS (TIMED BEATS):
+0-3s: [...]
+3-7s: [...]
+7-15s: [...]
+
+MAGIC (RULE-BASED, RESTRAINED):
+Trigger: [...]
+Effect: [...]
+Cost/consequence: [...]
+
+CINEMATOGRAPHY:
+Shot: [wide/medium/close-up], [angle]
+Lens feel: [35mm/50mm/anamorphic feel]
+Camera move: [one move only]
+Depth of field: [shallow/deep]
+Lighting: [sources + palette anchors]
+
+AUDIO / DIALOGUE:
+Background sound: [...]
+Dialogue:
+- Character A: "..."
+- Character B: "..."
+```
+
+**Why this works**:
+- Matches Sora's recommendation to separate components
+- Prevents prompt drift across long projects
+- Maintains consistency through exact phrasing
+
+**Dialogue Rules**:
+- Keep lines short
+- Label speakers consistently
+- Keep cast small per clip for believable timing
+
+---
+
+#### Phase 5: The Production Workflow
+
+**1. Generate "Look Tests" First (Not Scene 1)**
+
+Before story footage, generate 10-20 test clips:
+- Hero close-up in key lighting
+- Hero medium in main location
+- Hero action beat
+- Hero magic beat (restrained)
+
+Decide what is "canon" (wardrobe, hair, armor finish, magic look).
+
+**2. Use Remix Like a VFX/DI Tool**
+
+Change **one thing at a time**:
+- Remix 1: "Same shot, change lens to 50mm"
+- Remix 2: "Same lighting, palette: amber, slate, bone"
+- Remix 3: "Same performance, reduce magic intensity by 50%"
+
+Pin the reference and only tweak what's necessary.
+
+**3. Use Storyboard for Pacing**
+
+Place cards on timeline; control what happens at timestamps. Leave space between cards to avoid hard cuts.
+
+**4. Stitch Into 60s Reels, Then Assemble Externally**
+
+Inside Sora:
+- Drafts → Select clips → Stitch → up to 60 seconds
+
+For full-length:
+- Export MP4s and assemble reels in an NLE
+
+**5. Track Versions Like a Post House**
+
+Naming standard:
+```
+A1_S03_SH05_take04_camA_15s
+A2_S11_SH02_take02_magicLow_10s
+```
+
+Track in spreadsheet:
+- Prompt text
+- Clip duration/orientation
+- Continuity notes (wardrobe/props/injuries)
+- "Use" rating (select/reject)
+
+---
+
+#### Phase 6: Continuity Management (The Secret to Real Movies)
+
+**The Continuity Ledger**:
+
+For each scene, track:
+- **Time**: Day/night, weather, season
+- **Wardrobe**: Exact outfit, accessories, damage
+- **Body**: Injuries, bruises, dirt level, hair state
+- **Props**: What's in hands, what's missing, what's new
+- **Magic state**: Dormant / active / cost manifested (wilt, frost, flicker)
+- **Emotional state**: 2-3 words at scene start and end
+- **Relationship state**: Trust ↑/↓, fear ↑/↓, intimacy ↑/↓
+
+This ledger keeps 400+ clips feeling like one continuous film.
+
+---
+
+#### Phase 7: Scaling Math (Realistic Planning)
+
+For a **90-minute feature** (5,400 seconds) with 8-12 second usable shots:
+- You'll need **hundreds of usable clips**
+- You'll generate multiple variations per shot (keep the best)
+
+**Professional reality**:
+- Plan around **fewer, longer dialogue shots** where possible (15-25s)
+- **Reuse environments** strategically
+- Use **edit strategies** (L-cuts, cutaways, inserts) to reduce perfect hero-face shots needed
+
+---
+
+#### Phase 8: Coverage-Based Shooting
+
+Don't generate scenes as one monolith. Generate **coverage**:
+
+**Example: Reunion Scene**
+- Shot A: Wide (establish devastation + approach)
+- Shot B: Queen close-up (composure breaks)
+- Shot C: Joseph close-up (restraint, grief)
+- Shot D: Physical contact (hands/armor detail)
+- Shot E: Magic consequence detail (torch dim, frost—restrained)
+
+This gives you edit control and professional pacing.
+
+---
+
+#### Common Failure Modes (And How Pros Avoid Them)
+
+| Failure | Fix |
+|---------|-----|
+| Character drift across scenes | Locked descriptors + exact phrasing + simpler motion |
+| "Too much magic" reads as AI spectacle | Magic as consequence/cost, not fireworks; keep grounded |
+| Hard cuts / jumpy pacing in storyboard | Leave space between storyboard cards |
+| Long dialogue that doesn't sync | Shorter lines, fewer speakers, clear labeling |
+| Trying to "make whole scene in one clip" | Generate coverage like live-action; assemble in edit |
+
+---
+
+#### Professional Reality Check
+
+**Current Sora constraints to plan around**:
+- Clip durations: 10-25s per generation (varies by interface)
+- Stitching: Up to 60 seconds inside Sora
+- Iteration tools: Re-cut, Remix, Blend, Loop are core to professional work
+- API guardrails: Restrictions on copyrighted characters/music, real-person generation
+
+**The feature film mindset**: Generate shot-level coverage, assemble in an NLE into sequences, acts, and the final feature—just like live-action filmmaking.
+
+---
+
 ## Prompt Structure
 
 ### Core Philosophy
