@@ -1,4 +1,4 @@
 ---
-📧 [Contact Me](mailto:your-email@example.com) | 
+📧 [Contact Me](mailto:jdunn0423@gmail.com) | 
 🐙 [GitHub Profile](https://github.com/joevisualstoryteller) | 
 💼 [Portfolio](https://joevisualstoryteller.github.io)
