@@ -75,6 +75,81 @@ This is **Base-optimal** and minimizes drift.
 
 ---
 
+### Lesson 2: Pro Cameo Deprioritization Fix
+
+**The Problem**: Sora Pro has a hidden priority hierarchy that often deprioritizes cameo fidelity in favor of cinematic quality, causing character drift especially in montages or multi-beat sequences.
+
+**The Solution**: Use an identity priority override scene structure and specific language that forces Pro to prioritize cameo preservation.
+
+#### Required Change #1: Identity Priority Override
+
+Add this validation scene structure at the beginning:
+
+```
+CAMEO VALIDATION SCENE — IDENTITY PRIORITY OVERRIDE
+
+This scene exists solely to validate and preserve the visual identity of cameo @joevisualstoryteller.
+Cinematic quality, variation, or reinterpretation must not override cameo fidelity.
+Do not redesign, reinterpret, or substitute the cameo character under any circumstances.
+```
+
+#### Why This Works
+
+1. **Priority hierarchy manipulation** - Pro has hidden priorities; "validation/test/reference" scenes force identity retention
+2. **Elevates cameo above cinematography** - Makes character fidelity the top priority
+3. **Prevents montage drift** - Without this, Pro will always drift on montages
+
+#### Required Change #2: Language Adjustment (Non-Negotiable)
+
+Pro does not like "montage" language for cameos.
+
+**Replace:**
+- "character proof-of-concept montage"
+- "non-narrative character study"
+
+**With:**
+- "single continuous identity validation sequence"
+
+This keeps Pro from switching character representations between beats.
+
+#### What NOT to Do (Important)
+
+**Do not:**
+- Add the cameo again and again
+- Increase descriptor density
+- Add emotional language
+- Add more beats
+- Switch to more aggressive wording
+
+All of those make Pro **less likely** to comply.
+
+#### Hard Truth (But Useful)
+
+If after these two changes Pro still ignores the cameo:
+- That cameo is not reliably bound in Pro on your account
+- This is **not fixable by prompt engineering**
+- Many creators quietly use a split workflow (see below)
+
+You did nothing wrong.
+
+#### Professional Workflow Recommendation
+
+Use this split approach that professionals use today:
+
+**Sora Base:**
+1. Lock character identity
+2. Generate the POC/validation sequence
+3. Treat it as canonical reference
+
+**Sora Pro:**
+1. Use narrative scenes **after** identity is established
+2. Avoid montages
+3. Avoid reintroducing the character "cold"
+
+This is how people get consistent characters today, even if they don't say it publicly.
+
+---
+
 ## Prompt Structure
 
 ### Essential Elements
