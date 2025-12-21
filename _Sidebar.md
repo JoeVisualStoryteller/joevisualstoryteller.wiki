@@ -12,3 +12,6 @@
 **🔧 Tools & Setup**
 - [[Development-Environment]]
 - [[Productivity-Tips]]
+
+**🎬 AI Video Production**
+- [[Sora-Prompting-Guide]]
