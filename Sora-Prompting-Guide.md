@@ -152,216 +152,516 @@ This is how people get consistent characters today, even if they don't say it pu
 
 ## Prompt Structure
 
-### Essential Elements
+### Core Philosophy
 
-A well-structured Sora prompt should include:
+Treat prompts like **cinematographer briefs**. The fundamental principle: "Detailed prompts give you control and consistency, while lighter prompts open space for creative outcomes."
 
-1. **Subject/Main Focus**: What is the primary element of the scene
-2. **Action/Movement**: What is happening or how things are moving
-3. **Environment/Setting**: Where the scene takes place
-4. **Style/Aesthetic**: Visual style, cinematography, or artistic direction
-5. **Technical Specs**: Camera movement, lighting, shot type (optional)
+Important: The same prompt generates different results each time—this is intentional, not a bug.
 
-### Template Format
+### Essential API Parameters
+
+Three parameters govern video properties **exclusively through API calls**, not prose:
+
+- **Model**: `sora-2` or `sora-2-pro`
+- **Size**: `1280x720`, `720x1280` (both models); `sora-2-pro` adds `1024x1792`, `1792x1024`
+- **Seconds**: 4, 8, or 12 (default: 4)
+
+**Key insight**: Higher resolutions improve detail and motion consistency. Shorter clips generally follow instructions more reliably.
+
+### Prompt Anatomy That Works
+
+Effective prompts describe shots like **storyboard sketches**, addressing:
+
+1. **Camera framing and depth of field**
+2. **Action described in beats** (not vague movements)
+3. **Lighting and color palette**
+4. **Distinctive subject details** for consistency
+
+**Weak vs. Strong Examples:**
+
+| Weak | Strong |
+|------|--------|
+| "A beautiful street at night" | "Wet asphalt, zebra crosswalk, neon signs reflecting in puddles" |
+| "Actor walks across the room" | "Actor takes four steps to window, pauses, pulls curtain in final second" |
+
+### Optional Structured Format
+
+You can separate content types for clarity (not mandatory):
 
 ```
-[Subject] [performing action] in/at [environment/setting],
-[visual style/aesthetic], [camera movement], [lighting conditions]
+[Scene prose description]
+
+Cinematography:
+- Camera shot: [framing/angle]
+- Mood: [tone]
+
+Actions:
+- [Beat 1]
+- [Beat 2]
+
+Dialogue:
+[Character lines]
 ```
+
+### Production-Level Detail Template
+
+For cinematic shots, professionals specify:
+- **Format/Look**: Film stock, digital format
+- **Lenses/Filtration**: "32mm spherical primes," "Black Pro-Mist 1/4 filter"
+- **Grade/Palette**: "Amber lift in highlights, teal cast in shadows"
+- **Lighting/Atmosphere**: Specific sources with quality and direction
+- **Location/Framing**: Precise composition details
+- **Wardrobe/Props**: Visual consistency elements
+- **Sound Design**: Practical audio cues
+- **Shot Rationale**: Why this approach serves the story
 
 ---
 
 ## Key Principles
 
-### 1. Specificity is Crucial
+### 1. Style is Your Most Powerful Control Lever
 
-**Less Effective**:
-- "A person walking"
+Establish aesthetic **early in your prompt**—"1970s film stock" or "IMAX-scale scene"—so it frames all other choices.
 
-**More Effective**:
-- "A woman in a red coat walking confidently down a rain-slicked city street at dusk"
+Style determines how Sora interprets every other element. Without it, you lose consistency.
 
-### 2. Cinematic Language
+### 2. Replace Vague Language with Visible Details
 
-Using film industry terminology improves results:
-- Camera angles: "low angle shot", "aerial view", "close-up"
-- Movement: "dolly zoom", "pan left", "tracking shot"
-- Lighting: "golden hour", "rim lighting", "dramatic shadows"
+Instead of adjectives like "beautiful," "cinematic," or "dramatic," use **specific, visible details**:
 
-### 3. Temporal Consistency
+| Vague | Specific |
+|-------|----------|
+| "moves quickly" | "jogs three steps and stops at the curb" |
+| "brightly lit room" | "soft window light with warm lamp fill, cool rim from hallway" |
+| "beautiful street" | "wet asphalt, zebra crosswalk, neon signs reflecting in puddles" |
 
-- Maintain consistent motion and physics throughout
-- Avoid conflicting temporal descriptions
-- Be clear about sequence if multiple actions occur
+### 3. One Shot = One Camera Move + One Subject Action
+
+Keep each shot **simple**. Complexity kills consistency.
+
+**Bad**: "Camera pans while zooming as actor walks, turns, and sits"
+**Good**: "Actor takes four steps to window and pauses"
+
+### 4. Describe Actions in Beats or Counts
+
+Temporal precision matters. Number your beats:
+
+```
+Actions:
+- Beat 1: Actor enters frame left, three steps forward
+- Beat 2: Pauses at table, picks up glass
+- Beat 3: Drinks, sets glass down in final second
+```
+
+### 5. Specify Lighting Quality and Color Sources
+
+Light determines mood as much as action. Name the **quality** and **color** of light sources:
+
+**Generic**: "well-lit scene"
+**Specific**: "soft window light with warm tungsten lamp fill, cool blue rim from hallway"
+
+Name **3-5 colors** to stabilize your palette across multiple shots.
+
+### 6. Character Consistency Requires Exact Phrasing
+
+Small phrasing changes alter identity. **Reuse descriptions** across shots; avoid introducing competing traits.
+
+If Beat 1 says "woman in red coat with silver buttons," Beat 3 must use identical language—not "lady in crimson jacket."
 
 ---
 
 ## Common Pitfalls
 
-### 1. Over-Complication
-- **Problem**: Too many elements competing for attention
-- **Solution**: Focus on 2-3 main elements maximum
+### 1. Omitting Details Then Expecting the Model to Read Your Vision
 
-### 2. Vague Descriptions
-- **Problem**: Generic terms like "beautiful" or "nice"
-- **Solution**: Use specific descriptors: "pastel colors", "art deco architecture"
+**The mistake**: Assuming Sora knows what you mean by "cinematic" or "beautiful"
 
-### 3. Contradictory Instructions
-- **Problem**: "Fast-paced slow-motion" or "bright darkness"
-- **Solution**: Choose one clear direction per attribute
+**The fix**: Describe what you actually see—textures, colors, specific movements
 
-### 4. Ignoring Physics
-- **Problem**: Unrealistic motion or spatial relationships
-- **Solution**: Consider real-world physics and movement
+### 2. Describing Multiple Unrelated Shots in One Prompt
+
+**The mistake**: "A woman walks down a street, then she's in a cafe, then she's at home"
+
+**The fix**: One prompt = one shot. Use remix or multiple prompts for sequences.
+
+### 3. Using Vague Adjectives Without Specifics
+
+**The mistake**: "Dramatic lighting," "intense action," "emotional moment"
+
+**The fix**: Name light sources, count action beats, specify facial expressions
+
+### 4. Complex Multi-Character Dialogue Lasting Longer Than Clip Duration
+
+**The mistake**: 8 lines of dialogue in a 4-second clip
+
+**The fix**:
+- 4-second clips: 1-2 dialogue exchanges
+- 8-second clips: 3-4 exchanges
+- 12-second clips: 5-6 exchanges maximum
+
+### 5. Inconsistent Lighting Logic Across Cut Sequences
+
+**The mistake**: Beat 1 has "golden hour sunlight," Beat 3 has "overcast daylight"
+
+**The fix**: Maintain consistent light sources and color temperature across related shots
+
+### 6. Ignoring That Shorter Prompts Encourage Creative Freedom
+
+**The mistake**: Adding detail hoping to increase quality
+
+**The truth**: More detail = more control. Less detail = more creative freedom. Choose intentionally.
 
 ---
 
 ## Best Practices
 
-### Do's ✓
+### Camera Direction Principles
 
-1. **Start with strong verbs**: "soaring", "cascading", "gliding"
-2. **Use reference styles**: "in the style of Wes Anderson", "like a nature documentary"
-3. **Specify duration implications**: "slow reveal", "sudden movement"
-4. **Include atmospheric details**: "misty morning", "neon-lit night"
-5. **Define perspective clearly**: "first-person view", "bird's eye perspective"
+**Wide shots** emphasize space and relationships
+**Close-ups** focus on emotion and detail
+**Low angles** convey power and dominance
+**Overhead shots** suggest vulnerability or omniscience
 
-### Don'ts ✗
+### Depth of Field Strategies
 
-1. **Avoid ambiguity**: Don't leave room for interpretation on key elements
-2. **Don't mix too many styles**: Stick to a cohesive aesthetic
-3. **Avoid abstract concepts**: Focus on visual, describable elements
-4. **Don't neglect scale**: Specify size relationships when important
+**Shallow focus** (f/1.4, f/2.8): Isolates subjects, creates separation from background
+**Deep focus** (f/8, f/16): Keeps foreground and background sharp, emphasizes environment
+
+### Lighting Quality Guidelines
+
+**Soft light**: Feels inviting, flattering, gentle (overcast day, diffused sources)
+**Hard single-source**: Creates drama, strong shadows, high contrast (direct sun, spotlight)
+
+**Direction matters**:
+- Backlighting: Silhouettes, rim light, separation
+- Key light: Primary illumination, defines form
+- Fill light: Reduces shadow density
+
+### Color Palette Consistency
+
+Name **3-5 specific colors** in your palette:
+- "Teal, amber, rust, cream"
+- "Deep blue, silver, warm orange"
+- "Forest green, burgundy, gold, charcoal"
+
+This anchors color grading across shots.
+
+### Image Input for Visual Control
+
+Upload reference images (JPEG, PNG, WebP) matching target video dimensions. Images anchor:
+- Composition and framing
+- Character design and wardrobe
+- Color palette and aesthetic
+- Lighting setup
+
+Text prompts then define **motion only**—not appearance.
+
+### Dialogue Best Practices
+
+Place dialogue in **distinct blocks** below scene description:
+
+```
+[Scene description]
+
+Dialogue:
+Character A: "First line here."
+Character B: "Response here."
+```
+
+**Rules**:
+- Keep lines concise and natural
+- Label speakers consistently
+- Match exchange count to clip length
+- 8-second clips accommodate more dialogue than 4-second clips
+
+### Iterative Refinement with Remix
+
+Use remix for **controlled changes—one at a time**:
+
+1. Pin working results as references
+2. Describe **only the tweak**: "same shot, switch to 85mm lens"
+3. Change one variable: lighting, camera, or action—not all three
+
+**If shots fail repeatedly**:
+- Freeze the camera
+- Reduce action complexity
+- Clear the background
+- Build complexity incrementally
+
+### Production Terminology for Precision
+
+Using professional film terms unlocks specificity:
+
+**Camera/Format**:
+- "180° shutter"
+- "32mm spherical primes"
+- "65mm IMAX film stock"
+- "Black Pro-Mist 1/4 filter"
+
+**Color Grading**:
+- "Amber lift in highlights"
+- "Teal cast in shadows"
+- "Crushed blacks with lifted mids"
+
+**Lighting Setup**:
+- "Key: 5600K LED through 4x4 silk, camera right"
+- "Fill: Natural bounce from white walls"
+- "Rim: Practical tungsten lamp, frame left"
 
 ---
 
 ## Example Prompts
 
-### Example 1: Nature Scene
+### Example 1: Simple Approach (Light Prompt)
+
 ```
-A majestic bald eagle soaring over a misty mountain valley at sunrise,
-wings outstretched catching golden light, aerial tracking shot following
-the bird's graceful flight path, cinematic nature documentary style,
-4K quality with shallow depth of field
+A woman in a red coat walks down a rainy city street at night.
+Neon signs reflect in puddles.
 ```
 
-### Example 2: Urban Environment
+**Why this works**: Minimal detail allows Sora creative freedom. Use when you want variation across generations.
+
+---
+
+### Example 2: Structured Approach (Moderate Detail)
+
 ```
-A skateboarder performing a kickflip down a concrete staircase in an
-empty urban plaza at dusk, slow-motion capture at 120fps, low angle
-shot emphasizing height and technical skill, purple and orange sunset
-backlighting, gritty street photography aesthetic
+A chef plates a dish in a restaurant kitchen.
+
+Cinematography:
+- Close-up, shallow depth of field
+- Warm overhead pendant lighting
+
+Actions:
+- Beat 1: Spoon drizzles sauce in circular motion
+- Beat 2: Tweezers place microgreens
+- Beat 3: Hand pulls back, dish complete
+
+Color palette: White porcelain, green herbs, amber sauce, stainless steel
 ```
 
-### Example 3: Abstract/Artistic
+**Why this works**: Structured format separates visual from narrative elements. Clear beats ensure temporal precision.
+
+---
+
+### Example 3: Production-Level Detail (Maximum Control)
+
 ```
-Colorful ink drops dispersing in crystal clear water, swirling and
-mixing to create abstract patterns, extreme close-up macro shot,
-high-speed camera capturing fluid dynamics, studio lighting against
-black background, vibrant blues, purples, and golds
+INT. WORKSHOP - GOLDEN HOUR
+
+A craftsman's weathered hands carve intricate details into aged wood.
+
+Format & Look:
+- 65mm film stock, 180° shutter
+- Cooke S4 50mm prime at T2.8
+- Black Pro-Mist 1/4 filter
+
+Grade & Palette:
+- Warm amber lift in highlights
+- Gentle teal cast in shadows
+- Desaturated earth tones: walnut, cream, oxidized copper
+
+Lighting:
+- Key: Soft window light, camera left, 3200K
+- Fill: Natural bounce from whitewashed walls
+- Practical: Tungsten desk lamp, frame right, low intensity
+
+Actions:
+- Beat 1: Chisel removes three thin curls of wood
+- Beat 2: Hand rotates piece 45 degrees
+- Beat 3: Examines detail, returns to carving
+
+Sound Design:
+- Gentle scraping of blade on wood
+- Distant workshop ambience
 ```
 
-### Example 4: Character-Focused
+**Why this works**: Professional terminology gives maximum control. Every visual element is specified. This matches how directors brief cinematographers.
+
+---
+
+### Example 4: Character Dialogue Scene
+
 ```
-An elderly craftsman carefully carving intricate details into a
-wooden sculpture in a sunlit workshop, dust particles visible in
-beams of light streaming through windows, close-up on weathered hands
-and focused expression, warm earth tones, documentary photography style
+Two friends sit at a cafe table, morning light streaming through windows.
+
+Shot: Medium two-shot, shallow focus on foreground character
+Lighting: Soft natural window light, warm interior fill
+Palette: Cream walls, dark wood, white ceramic, muted clothing
+
+Actions:
+- Beat 1: Character A sets down coffee cup
+- Beat 2: Character B leans forward
+- Beat 3: Both laugh, B gestures with hand
+
+Dialogue:
+A: "You actually said that?"
+B: "Word for word."
+A: "I can't believe it."
 ```
+
+**Why this works**: Dialogue separated from description. Action beats sync with speech. Shot length matches dialogue duration.
+
+---
+
+### Example 5: Using Specific Beats for Precision
+
+```
+A dancer performs in an empty theater.
+
+Cinematography:
+- Wide shot from orchestra section
+- Stage lit by single spotlight
+- Deep focus, entire stage visible
+
+Actions (12-second clip):
+- Beat 1-4: Dancer walks to center stage, four deliberate steps
+- Beat 5-8: Raises arms slowly overhead, holds position
+- Beat 9-12: Spins twice, stops facing camera
+
+Lighting: Single white spotlight from above, hard edges, dramatic shadows
+Palette: Black stage, white spotlight, dancer in deep red costume
+```
+
+**Why this works**: Numbered beats divide 12 seconds into precise thirds. Camera static (simplicity). One light source (clarity).
 
 ---
 
 ## Technical Considerations
 
-### Resolution & Quality
-- Always specify desired quality: "4K", "HD", "cinematic quality"
-- Mention aspect ratio if important: "16:9", "vertical format"
+### Model Selection
 
-### Duration Awareness
-- Sora generates short clips (typically under 1 minute)
-- Structure prompts for complete action within time constraint
-- Consider what can realistically happen in 10-30 seconds
+**sora-2** (Base):
+- Standard resolution: 1280x720 or 720x1280
+- Best for: Character identity locking, POC sequences, validation shots
+- Recommended for: First-generation character establishment
 
-### Lighting & Color
-- Be specific about lighting: "soft diffused light", "harsh overhead lighting"
-- Color palettes help: "warm autumn colors", "cool blue tones", "monochromatic"
+**sora-2-pro**:
+- Extended resolutions: Adds 1024x1792 and 1792x1024
+- Higher detail and motion consistency
+- Best for: Final production shots, complex cinematography
+- Recommended for: Narrative scenes after identity is established
 
-### Motion & Camera Work
-- Static vs. dynamic: Specify if camera moves or stays fixed
-- Speed of motion: "gentle drift", "rapid pan", "slow zoom"
-- Stability: "handheld camera shake" vs. "smooth gimbal movement"
+### Resolution Strategy
 
----
+Higher resolutions = better detail + more consistent motion
 
-## Advanced Tips
+**Standard** (1280x720, 720x1280):
+- Faster generation
+- Good for testing and iteration
+- Reliable instruction following
 
-### 1. Layering Details
-Build complexity gradually:
-- Base layer: Subject + action
-- Middle layer: Environment + style
-- Top layer: Technical specs + atmosphere
+**Extended** (1024x1792, 1792x1024):
+- Maximum quality
+- Complex camera work
+- Production-ready output
 
-### 2. Reference Combination
-Mix reference styles effectively:
-- Film directors for overall aesthetic
-- Photography styles for framing/composition
-- Art movements for color/mood
+### Duration Guidelines
 
-### 3. Emotional Tone
-Include emotional context:
-- "Serene and peaceful"
-- "Tense and dramatic"
-- "Whimsical and playful"
+**4 seconds** (default):
+- Most reliable instruction following
+- 1-2 dialogue exchanges
+- Simple single action
+- Best for: Testing new prompts
 
----
+**8 seconds**:
+- 3-4 dialogue exchanges
+- Multi-beat actions
+- Moderate camera movement
+- Best for: Standard scenes
 
-## Iteration Strategy
+**12 seconds**:
+- 5-6 dialogue exchanges maximum
+- Complex choreographed actions
+- Extended camera moves
+- Best for: Establishing shots, performances
 
-### Refinement Process
+**Key principle**: Shorter clips follow instructions more reliably.
 
-1. **Start Broad**: Begin with basic concept
-2. **Analyze Output**: Identify what works and what doesn't
-3. **Add Specificity**: Layer in details where needed
-4. **Remove Conflicts**: Eliminate contradictory elements
-5. **Polish**: Fine-tune technical and aesthetic details
+### Image Input Technical Specs
 
-### A/B Testing Elements
-- Test different camera angles with same scene
-- Vary lighting conditions
-- Experiment with pacing (slow vs. fast)
-- Try different style references
+**Supported formats**: JPEG, PNG, WebP
 
----
+**Best practices**:
+- Match image dimensions to target video size
+- Use images to lock: composition, character design, wardrobe, color palette
+- Use text prompts to define: motion, camera movement, timing
 
-## Lessons Learned Summary
+**What images control**:
+- Visual aesthetic (style is anchored)
+- Character appearance (no need for text descriptions)
+- Lighting setup and color grade
+- Composition and framing
 
-### Top 10 Takeaways
+**What text still controls**:
+- Motion and action
+- Camera movement
+- Temporal beats
+- Dialogue
 
-1. Specificity beats length - focused prompts outperform verbose ones
-2. Cinematic language significantly improves output quality
-3. Physical realism matters - respect real-world physics
-4. Lighting and atmosphere are as important as subject matter
-5. Camera movement should complement the action
-6. Style references provide strong guidance
-7. Less is more - limit to 2-3 main focus points
-8. Temporal consistency is crucial for believable motion
-9. Technical specifications enhance professional quality
-10. Iteration and refinement are essential
+### Camera Work Precision
+
+**Static camera**: Most reliable, forces focus on subject action
+
+**Simple moves**:
+- "Slow dolly forward" (one direction, one speed)
+- "Pan right following subject" (motivated movement)
+- "Gentle crane up" (smooth, predictable)
+
+**Avoid**:
+- Multiple simultaneous camera moves
+- "Camera pans while zooming while tilting"
+- Unmotivated or random movement
+
+### Color Temperature Consistency
+
+Specify Kelvin values for precision:
+
+- **2700K-3200K**: Warm tungsten, indoor practical lights
+- **5000K-5500K**: Neutral daylight, overcast
+- **5600K-6500K**: Cool daylight, electronic flash
+
+**Example**: "Key light: 5600K LED through diffusion, Fill: 3200K tungsten bounce"
+
+### Practical Iteration Workflow
+
+**Start simple if uncertain**:
+1. Begin with minimal prompt
+2. Generate baseline result
+3. Use remix to add one constraint at a time
+
+**If results remain inconsistent**:
+1. Freeze camera (make it static)
+2. Reduce action complexity (one movement only)
+3. Clear background (minimal environment)
+4. Introduce complexity methodically once baseline works
+
+**Professional approach**:
+- Pin working results as references
+- Change ONE variable per remix iteration
+- Build complexity incrementally
+- Never change lighting + camera + action simultaneously
 
 ---
 
 ## Resources & Further Reading
 
-### Recommended References
-- Film terminology glossaries
-- Cinematography basics
-- Photography composition guides
-- Color theory for filmmakers
+### Official Documentation
+- [OpenAI Sora Cookbook - Prompting Guide](https://cookbook.openai.com/examples/sora/sora2_prompting_guide)
+- OpenAI Sora API Documentation
+- Sora Community Forums
 
-### Community Resources
-- OpenAI Sora documentation
-- Video generation communities and forums
-- Professional filmmaker insights
+### Cinematography References
+- Film terminology glossaries and shot composition guides
+- Cinematography basics: camera movement, framing, depth of field
+- Lighting techniques and color temperature charts
+- Professional color grading workflows
+
+### Related Skills
+- Photography composition principles
+- Storyboarding and shot planning
+- Film production terminology
+- Color theory for visual media
 
 ---
 
