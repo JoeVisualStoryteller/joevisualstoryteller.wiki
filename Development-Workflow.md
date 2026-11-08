@@ -1,357 +1,119 @@
-# ⚡ Development Workflow
+# Development Workflow
 
-## 🎯 Daily Development Routine
+How changes move from idea to the live site. The key fact: **pushing to `main` publishes the site.**
 
-### Morning Setup
-
-My typical morning startup sequence:
-
-```bash
-# Navigate to project directory
-cd ~/Documents/Github/joevisualstoryteller
-
-# Check Git status and fetch latest changes
-git status
-git fetch --all
-
-# Ensure dependencies are up to date
-npm install
-
-# Open project in VS Code
-code .
-
-# Start development server
-npm run dev
-```
+## Contents
+1. [The loop](#the-loop)
+2. [Branches](#branches)
+3. [Checks](#checks)
+4. [Commits](#commits)
+5. [Deploying](#deploying)
+6. [Dependabot updates](#dependabot-updates)
+7. [Working with AI agents](#working-with-ai-agents)
 
 ---
 
-## 🔄 Development Process
+## The loop
 
-### 1. Planning Phase
-- **Task Breakdown**: Identify features, bugs, or improvements
-- **Estimation**: Assess complexity and time requirements
-- **Priority**: Determine what to work on first
-- **Documentation**: Review existing documentation and code
-
-### 2. Development Phase
-
-#### Feature Development Workflow
 ```bash
-# Create new feature branch (if needed)
-git checkout -b feature/new-feature-name
-
-# Make changes to code
-# Edit components, add types, update styles
-
-# Test changes locally
-npm run dev
-# Verify in browser at localhost:5173
-
-# Check for linting errors
-npm run lint
-
-# Build to ensure no build errors
-npm run build
+git pull                 # start from the latest main
+npm run dev              # http://localhost:5173/joevisualstoryteller/
+# ...make changes, check them in the browser...
+npm run check            # lint + build + audit; must pass
+git add <files>
+git commit               # see Commits below
+git push                 # on main, this deploys
 ```
 
-#### Code Organization Approach
-1. **Component-First Development**
-   - Create new components in `src/components/`
-   - Define TypeScript interfaces in `src/types/`
-   - Add data structures in `src/data/`
-   - Create utilities in `src/utils/`
+For UI changes, check before committing:
 
-2. **Type-Driven Development**
-   - Define TypeScript interfaces first
-   - Implement components with type safety
-   - Use strict TypeScript mode
+- desktop and mobile layouts
+- section anchors
+- keyboard navigation
+- reduced motion (macOS: **System Settings → Accessibility → Display → Reduce motion**)
 
-3. **Iterative Refinement**
-   - Build basic functionality first
-   - Add styling with Tailwind CSS
-   - Optimize performance
-   - Add error handling
+For changes to the hero animation, also check resizing, switching tabs, and toggling the motion setting while the page is open.
 
-### 3. Testing Phase
-- **Manual Testing**: Test all features in browser
-- **Responsive Testing**: Check mobile, tablet, desktop views
-- **Cross-Browser Testing**: Verify in Chrome, Firefox, Safari
-- **PDF Export Testing**: Test all PDF generation features
-- **Navigation Testing**: Verify all routes work correctly
+## Branches
 
-### 4. Review Phase
-- **Self-Code Review**: Review changes before committing
-- **Type Checking**: Ensure TypeScript compiles without errors
-- **Linting**: Run ESLint and fix any issues
-- **Console Errors**: Check browser console for warnings/errors
+- **`main`** is the live site. Push to it only when you mean to publish.
+- **Work that shouldn't go live yet** goes on a branch (`git switch -c my-change`). Push the branch and open a pull request: CI checks it, but nothing is deployed until it's merged into `main`.
 
-### 5. Commit & Push
+## Checks
+
+`npm run check` runs the same three checks as CI:
+
+1. **Lint:** ESLint with TypeScript rules.
+2. **Build:** `tsc -b` type-checks, then Vite builds to `dist/`.
+3. **Audit:** `npm audit --audit-level=high` fails on high-severity vulnerabilities.
+
+Design rule check: this should print nothing, because colors belong in `tokens.css`:
+
 ```bash
-# Stage changes
-git add .
-
-# Commit with descriptive message
-git commit -m "Add new feature: description of changes"
-
-# Push to GitHub
-git push origin main
-
-# Deploy to GitHub Pages
-npm run deploy
+grep -nE '#[0-9a-fA-F]{3,8}\b|rgba?\(' src/index.css
 ```
+
+There is no automated test suite.
+
+## Commits
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) with a scope, as in the existing history:
+
+```
+feat(design): make Crystal Chronicle the base design system
+fix(portfolio): refine content and sharing metadata
+ci: deploy GitHub Pages automatically on push to main
+build(deps-dev): override minimatch to ^11.0.5
+docs(security): add security policy
+```
+
+- Keep each commit focused on one change.
+- Commits stay authored by you. AI-assisted work adds a `Co-Authored-By:` trailer, not a different author.
+- Don't rewrite history that's already been pushed.
+
+## Deploying
+
+Nothing to run by hand. After `git push` to `main`:
+
+1. Open the repo's **Actions** tab. The **CI and deploy** run has two jobs:
+   - **Audit, lint, and build**
+   - **Deploy to GitHub Pages**, which runs only if the first job passes
+2. When it finishes (about 1–2 minutes), the run links to the live site.
+3. Load the [live site](https://joevisualstoryteller.github.io/joevisualstoryteller/) and spot-check the change.
+
+If the checks fail, nothing deploys and the previous version stays live. Fix the problem and push again.
+
+**Never hand-edit `dist/`.** It's generated by the build.
+
+## Dependabot updates
+
+- **Schedule:** Dependabot opens PRs on Mondays for npm packages (grouped into production and development) and for GitHub Actions.
+- **Check the PR first:** confirm its CI run passed and read the version changes (patch and minor updates are usually safe).
+- **Merge one at a time** and let each deploy finish before merging the next.
+- **Ignored on purpose:** TypeScript major versions, until typescript-eslint supports them.
+
+## Working with AI agents
+
+Two AI tools work in this repo, with separate responsibilities:
+
+| Agent | Owns | Rules |
+| --- | --- | --- |
+| **Claude Design** | The Crystal Chronicle visual system: `tokens.css`, `DESIGN_SYSTEM.md`, visual styling in `index.css` | Keeps tokens and docs in sync |
+| **Codex** | Content, components, behavior, build and deploy work | Follows `AGENTS.md` (local file): tokens only, no override rules, no `!important`, reuse existing components, check `git status` before editing |
+
+If an agent can't push directly, it can hand over a `.patch` file. To apply it:
+
+```bash
+git am ~/Downloads/<name>.patch     # stash or commit local edits first
+npm run check
+```
+
+Review the result locally before pushing, since pushing deploys it.
 
 ---
 
-## 🛠️ Common Development Tasks
+## See also
+- [[Development-Environment]]
+- [[Project-Portfolio]]
 
-### Adding a New Component
-
-**Step 1: Create Component File**
-```bash
-# Create new component in src/components/
-touch src/components/NewComponent.tsx
-```
-
-**Step 2: Define Component Structure**
-```typescript
-import React from 'react';
-
-interface NewComponentProps {
-  title: string;
-  description: string;
-}
-
-const NewComponent: React.FC<NewComponentProps> = ({ title, description }) => {
-  return (
-    <div className="container mx-auto p-4">
-      <h2 className="text-2xl font-bold">{title}</h2>
-      <p>{description}</p>
-    </div>
-  );
-};
-
-export default NewComponent;
-```
-
-**Step 3: Add Route (if needed)**
-```typescript
-// In your routing file
-import NewComponent from './components/NewComponent';
-
-// Add route
-<Route path="/new-component" element={<NewComponent />} />
-```
-
-### Updating Styles
-
-**Tailwind CSS Approach**
-```tsx
-// Use utility classes for rapid styling
-<div className="flex items-center justify-between p-4 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 transition-colors">
-  <h3 className="text-xl font-semibold">Title</h3>
-</div>
-```
-
-### Adding New Types
-
-**Create TypeScript Interface**
-```typescript
-// In src/types/index.ts or specific type file
-export interface NewDataType {
-  id: string;
-  name: string;
-  createdAt: Date;
-  metadata?: Record<string, unknown>;
-}
-```
-
----
-
-## 🚀 Deployment Workflow
-
-### Pre-Deployment Checklist
-- [ ] All features working locally
-- [ ] No TypeScript errors (`npm run build`)
-- [ ] No ESLint errors (`npm run lint`)
-- [ ] All console errors resolved
-- [ ] Responsive design verified
-- [ ] PDF exports working
-- [ ] Git changes committed
-
-### Deployment Steps
-```bash
-# 1. Build production version
-npm run build
-
-# 2. Test production build locally
-npm run preview
-
-# 3. Deploy to GitHub Pages
-npm run deploy
-
-# 4. Verify live site
-# Visit: https://joevisualstoryteller.github.io/joevisualstoryteller/
-```
-
-### Post-Deployment
-- Verify site loads correctly
-- Test all features on live site
-- Check for any console errors
-- Test on mobile devices
-
----
-
-## 🐛 Debugging Workflow
-
-### Common Debugging Steps
-
-**1. Check Console**
-```bash
-# Open browser dev tools (F12)
-# Look for errors in Console tab
-# Check Network tab for failed requests
-```
-
-**2. TypeScript Errors**
-```bash
-# Run TypeScript compiler
-npm run build
-
-# Check for type errors
-# Fix any type mismatches
-```
-
-**3. Component Not Rendering**
-- Check import statements
-- Verify component is exported correctly
-- Check route configuration
-- Look for console errors
-
-**4. Styling Issues**
-- Verify Tailwind classes are correct
-- Check if styles are being purged
-- Inspect element in browser dev tools
-- Check CSS specificity
-
----
-
-## 📝 Git Workflow
-
-### Branch Strategy
-```bash
-# Main branch: production-ready code
-# Feature branches: for new features
-git checkout -b feature/feature-name
-
-# Bug fix branches: for bug fixes
-git checkout -b fix/bug-description
-```
-
-### Commit Message Convention
-```bash
-# Format: Type: Description
-
-# Examples:
-git commit -m "feat: Add cover letter builder component"
-git commit -m "fix: Resolve PDF export styling issue"
-git commit -m "refactor: Centralize resume data in resumeData.ts"
-git commit -m "docs: Update README with setup instructions"
-git commit -m "style: Update Tailwind classes for better responsiveness"
-```
-
-### Typical Git Flow
-```bash
-# 1. Check current status
-git status
-
-# 2. Stage changes
-git add src/components/NewComponent.tsx
-
-# 3. Commit with message
-git commit -m "feat: Add NewComponent for feature X"
-
-# 4. Push to GitHub
-git push origin main
-
-# 5. Deploy to production
-npm run deploy
-```
-
----
-
-## 🎨 AI-Augmented Development
-
-### Using AI Tools in Workflow
-
-**1. Code Generation**
-- Use AI for boilerplate component creation
-- Generate TypeScript interfaces
-- Create utility functions
-
-**2. Debugging Assistance**
-- Paste error messages for quick solutions
-- Get explanations for complex errors
-- Troubleshoot build issues
-
-**3. Documentation**
-- Generate component documentation
-- Write clear code comments
-- Create README sections
-
-**4. Code Review**
-- Get suggestions for improvements
-- Identify potential bugs
-- Optimize performance
-
-**5. Learning & Problem Solving**
-- Understand new concepts quickly
-- Find best practices
-- Explore alternative approaches
-
-### Productivity Gains
-- **8x faster development** through AI assistance
-- Reduced debugging time
-- Better code quality
-- Faster learning curve
-
----
-
-## 📊 Performance Optimization Workflow
-
-### Before Optimization
-1. Measure current performance with Lighthouse
-2. Identify bottlenecks in Chrome DevTools
-3. Profile component render times
-
-### Optimization Steps
-1. **Code Splitting**: Lazy load components
-2. **Memoization**: Use React.memo for expensive components
-3. **Image Optimization**: Compress images, use appropriate formats
-4. **Bundle Size**: Analyze and reduce bundle size
-5. **Caching**: Implement proper caching strategies
-
-### After Optimization
-1. Re-measure performance
-2. Compare before/after metrics
-3. Document improvements
-
----
-
-## 🔄 Continuous Improvement
-
-### Regular Maintenance
-- **Weekly**: Review and refactor code
-- **Monthly**: Update dependencies
-- **Quarterly**: Major feature additions
-- **As Needed**: Bug fixes and patches
-
-### Learning & Growth
-- Try new React patterns
-- Explore new libraries
-- Experiment with TypeScript features
-- Stay updated with ecosystem changes
-
----
-
-[[Home]] | [[Development-Environment]] | [[Code-Snippets]]
+*Last updated November 2026.*

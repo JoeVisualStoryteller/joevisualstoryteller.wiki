@@ -1,238 +1,106 @@
-# Project Portfolio
+# Project: Portfolio Site
 
-<table align="right" style="margin-left: 20px; margin-bottom: 20px; border: 1px solid #a2a9b1; background-color: #f8f9fa; width: 300px;">
-  <tr>
-    <th colspan="2" style="background-color: #eaecf0; text-align: center; font-size: 1.1em; padding: 8px;">Portfolio Project</th>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px; width: 120px;">Name</th>
-    <td style="padding: 5px;">Professional Portfolio & Business Tools Suite</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Type</th>
-    <td style="padding: 5px;">Web Application</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Framework</th>
-    <td style="padding: 5px;">React 19.2.0</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Language</th>
-    <td style="padding: 5px;">TypeScript 5.9.3</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Build Tool</th>
-    <td style="padding: 5px;">Vite 6.0.12</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Deployment</th>
-    <td style="padding: 5px;">GitHub Pages</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Status</th>
-    <td style="padding: 5px;"><strong>Production (90-95%)</strong></td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">License</th>
-    <td style="padding: 5px;">Open Source</td>
-  </tr>
-  <tr>
-    <th style="text-align: right; padding: 5px;">Website</th>
-    <td style="padding: 5px;"><a href="https://joevisualstoryteller.github.io/joevisualstoryteller/">View Live</a></td>
-  </tr>
-</table>
+The `joevisualstoryteller` repository is a single-page professional portfolio for Joseph H. Dunn II, Staff Engineer. It is live at [joevisualstoryteller.github.io/joevisualstoryteller](https://joevisualstoryteller.github.io/joevisualstoryteller/).
 
 ## Contents
-1. [Overview](#overview)
-2. [Core Features](#core-features)
-3. [Architecture](#architecture)
-4. [Technical Implementation](#technical-implementation)
-5. [Challenges and Solutions](#challenges-and-solutions)
-6. [Development Tools](#development-tools)
-7. [Project Statistics](#project-statistics)
-8. [Future Development](#future-development)
-9. [See Also](#see-also)
-10. [References](#references)
+1. [Page structure](#page-structure)
+2. [Architecture](#architecture)
+3. [Design system](#design-system)
+4. [Accessibility and motion](#accessibility-and-motion)
+5. [Build, checks, and deployment](#build-checks-and-deployment)
+6. [Security and dependencies](#security-and-dependencies)
 
 ---
 
-## Overview
+## Page structure
 
-The **Professional Portfolio & Business Tools Suite** is a comprehensive React-based web application that combines portfolio showcase functionality with interactive business management tools. Deployed on GitHub Pages, the application demonstrates modern frontend development practices and serves as both a functional business tool and a portfolio of technical capabilities.<sup>[1]</sup>
+The page is one scrolling document with five anchored sections. The navigation and the section IDs must stay aligned.
 
-The project represents a multifunctional approach to professional web presence, integrating six major feature modules into a cohesive single-page application architecture. Development began in 2024 and reached production readiness in October 2025.
+| Section | ID | Component | What it shows |
+| --- | --- | --- | --- |
+| Home | `home` | `Hero.tsx` | The claim, operating principle, impact metrics, and the animated system map |
+| About | `about` | `About.tsx` | Role, operating philosophy, and current scope |
+| Selected work | `work` | `Experience.tsx` | Case studies (platform, security, applied AI, operating model) and career history |
+| Capabilities | `capabilities` | `Skills.tsx` | Six capability groups, from platform architecture to credentials |
+| Contact | `contact` | `Contact.tsx` | Email, LinkedIn, GitHub |
 
----
-
-## Core Features
-
-The application comprises six integrated modules:
-
-### Professional Resume System
-The resume system provides dual functionality through static display and interactive creation:
-- **Static Resume Page** (`/resume`) - Professional resume presentation with one-click PDF export
-- **Resume Builder** (`/resume-builder`) - Full CRUD interface with live preview, supporting personal information, work history, education, skills, and projects
-
-### Cover Letter Builder
-A structured document generation tool (`/cover-letter-builder`) featuring:
-- Multi-step form interface for contact and employer information
-- Position-specific content customization
-- Skills and achievements integration
-- Real-time preview with PDF export
-
-### Business Management Suite
-Three interconnected business tools:
-1. **CRM Dashboard** (`/crm`) - Contact and lead tracking with analytics
-2. **Analytics Dashboard** (`/analytics`) - Performance visualization with date filtering
-3. **Services Store** (`/store`) - Professional IT services catalog
-
-### Portfolio Presentation
-- **Projects Portfolio** (`/projects`) - Technical project showcase
-- **Home Page** (`/`) - Unified dashboard with activity metrics
-
----
+`Nav.tsx` provides the framed top bar and a mobile menu. `Footer.tsx` closes the page. A skip link jumps straight to the main content.
 
 ## Architecture
 
-**Centralized Data Architecture**
-- All resume content sourced from single `resumeData.ts` file
-- Eliminated 230+ lines of hardcoded content through centralization
-- Unified web view (Resume.tsx) and PDF export (PDFResume.tsx) to use single data source
-- Reduced Resume.tsx from 363 lines to 132 lines
-
-**Component Structure**
 ```
 src/
-├── components/           # Reusable UI components
-│   ├── Header.tsx       # Navigation header
-│   ├── Shell.tsx        # App shell layout
-│   ├── ResumePage/      # Resume display & PDF export
-│   ├── ResumeBuilder/   # Interactive resume creator
-│   ├── CoverLetterBuilder/  # Cover letter tool
-│   └── ProductPage/     # Project cards
-├── data/                # Static data & initial states
-├── types/               # TypeScript interfaces
-├── utils/               # PDF export & utilities
-└── hooks/               # Custom React hooks
+├── main.tsx              App entry: imports tokens and styles, mounts React
+├── App.tsx               Composes skip link, Nav, sections, Footer
+├── components/           One component per section, plus Nav and Footer
+├── data/content.ts       Typed portfolio content: metrics, case studies, capabilities, navigation
+├── design-system/
+│   └── tokens.css        Every design value (the only place literal colors live)
+├── index.css             All component styles, responsive rules, motion preferences
+└── assets/               Imported assets (hero backdrop image)
+public/                   Favicon and Open Graph image
+assets/                   Repository assets such as the README cover
 ```
 
-**Type Safety**
-- TypeScript strict mode enabled
-- Comprehensive type definitions for all data structures
-- Interface-driven development
+Key decisions:
 
-#### Technical Highlights
+- **Content lives in data.** Copy, metrics, and case studies sit in `src/data/content.ts` behind TypeScript interfaces (`ImpactMetric`, `CaseStudy`, …), so content edits don't touch layout code. Some copy and links still live in components.
+- **No UI framework.** Only `react` and `react-dom` ship to visitors. Styling is plain CSS with custom properties: no Tailwind, no CSS-in-JS.
+- **Dynamic React DOM import.** `main.tsx` loads `react-dom/client` with `import()`. Keep it that way.
+- **Fixed base path.** `vite.config.ts` sets `base: '/joevisualstoryteller/'` for GitHub Pages.
 
-**PDF Generation System**
-- Dual library approach: jsPDF + html2canvas & react-pdf/renderer
-- Auto-generated filenames with proper error handling
-- Synchronized data between web view and PDF export
+## Design system
 
-**Performance Optimizations**
-- Component-based modular architecture
-- Clean separation of concerns
-- Efficient re-rendering with React hooks
-- Mobile-responsive design with Tailwind CSS
+**Crystal Chronicle** is a fantasy-inspired, crystal-lit frame for explaining complex systems: "like a well-made game menu around serious engineering work." The full rules are in [`DESIGN_SYSTEM.md`](https://github.com/JoeVisualStoryteller/joevisualstoryteller/blob/main/DESIGN_SYSTEM.md). In short:
 
-**Development Experience**
-- Vite (rolldown-vite) for fast builds and HMR
-- ESLint 9.36.0 with TypeScript support
-- Modern React patterns (hooks, context)
+- **Palette:** deep navy (`void #07101f`, `ink`, `surface`) with one signal color, crystal blue (`#a9e5f3`), for action and emphasis.
+- **Type:** Georgia for headings and metrics; system sans for body text; system mono for telemetry labels.
+- **Shape and depth:** 2px corners and framed panels with an inset double rule and a soft glow.
+- **System map:** the hero's animated diagram. Four metric nodes float around a diamond-shaped "OPS" core and bounce off it.
+- **Tokens are the source of truth.** Every color, gradient, shadow, font, radius, space, and transition is a `--ds-*` custom property in `src/design-system/tokens.css`. `src/index.css` contains no hex or `rgba()` values; a grep check enforces this.
 
-#### Challenges Solved
+**Ownership:** Claude Design maintains the visual system. Other agents (such as Codex) build on it rather than restyling around it. See [[Development-Workflow]].
 
-**Resume Data Centralization**
-- **Problem**: Duplicate content across Resume.tsx and PDFResume.tsx leading to sync issues
-- **Solution**: Created centralized `resumeData.ts` with comprehensive TypeScript interfaces
-- **Result**: Single source of truth, reduced code by 60%, eliminated duplication bugs
+## Accessibility and motion
 
-**PDF Export Consistency**
-- **Problem**: PDF exports didn't match web view styling
-- **Solution**: Unified styling system, shared rendering logic from central data
-- **Result**: Pixel-perfect PDF exports matching web display
+- Semantic landmarks, meaningful labels, a skip link, visible focus rings, and full keyboard access.
+- The mobile menu closes on Escape and returns focus to its toggle.
+- The system map's animation stops when:
+  - the user prefers reduced motion
+  - the tab is hidden
+  - the map scrolls out of view
+  - the screen is narrower than 1080px
 
-**Type Safety at Scale**
-- **Problem**: Growing codebase needed stronger type guarantees
-- **Solution**: Comprehensive interface definitions, strict TypeScript config
-- **Result**: Catch errors at compile-time, improved IDE autocomplete
+  It also cleans up its animation frames and listeners when it unmounts.
 
-#### Recent Achievements (October 2025)
+## Build, checks, and deployment
 
-- Complete resume content overhaul with AI-augmented engineering focus
-- Added KEY ACHIEVEMENTS section highlighting top 5 career accomplishments
-- Updated professional summary emphasizing 8x productivity gains through AI adoption
-- Restructured technical skills into 6 categories with AI & Productivity Tools leading
-- Enhanced resume with administered systems for each role (Nice CXone, Microsoft 365, ServiceNow, etc.)
-- Added security-focused bullets highlighting user lifecycle management
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server at `http://localhost:5173/joevisualstoryteller/` |
+| `npm run build` | Type-check (`tsc -b`) and build to `dist/` |
+| `npm run lint` | ESLint with TypeScript rules |
+| `npm run audit` | Fails on high-severity dependency vulnerabilities |
+| `npm run check` | Lint, build, and audit: run before every push |
+| `npm run preview` | Serve the built `dist/` locally |
 
----
+**Deployment is automatic.** The **CI and deploy** workflow (`.github/workflows/ci.yml`) audits, lints, and builds every push and pull request. On a push to `main` it then publishes `dist/` to GitHub Pages, but only if those checks passed. Pull requests are checked but never deployed. The old `gh-pages` branch and `npm run deploy` script have been retired.
 
-## 🔧 Development Tools & Utilities
+## Security and dependencies
 
-### Build Scripts
-```bash
-npm run dev        # Start development server
-npm run build      # Production build
-npm run deploy     # Deploy to GitHub Pages
-npm run lint       # Run ESLint checks
-```
-
-### GitHub Pages Deployment
-- Automated deployment via `gh-pages` package
-- Base path configuration: `/joevisualstoryteller/`
-- CI/CD ready architecture
+- **Security policy:** [`SECURITY.md`](https://github.com/JoeVisualStoryteller/joevisualstoryteller/blob/main/SECURITY.md). Report vulnerabilities privately through the repo's **Security** tab → **Report a vulnerability**.
+- **Dependabot:**
+  - Checks npm packages and GitHub Actions weekly, on Mondays at 9:00 Pacific.
+  - Merging its PRs deploys the site, after checks pass.
+  - TypeScript major updates are ignored, because typescript-eslint requires TypeScript below 6.1.
+- **minimatch override:** `package.json` forces `minimatch` to `^11.0.5` to fix a moderate ReDoS advisory, because ESLint still declares minimatch 10. Remove the override once ESLint and typescript-eslint depend on version 11 directly.
+- **Pinned actions:** workflow actions are pinned to full commit SHAs.
 
 ---
 
-## 📊 Project Statistics
+## See also
+- [[Development-Environment]]
+- [[Development-Workflow]]
+- [[Code-Snippets]]
 
-- **Total Components**: 20+ React components
-- **Lines of Code**: ~5,000+ (estimated)
-- **Type Coverage**: 100% TypeScript
-- **Build Tool**: Vite with Rolldown
-- **Deployment**: GitHub Pages
-- **Status**: Production-ready
-
----
-
-## 🎯 Future Enhancement Roadmap
-
-**Phase 1: Backend Integration**
-- Data persistence for CRM, Analytics, Store
-- User authentication for personalized dashboards
-- Database storage for created resumes/cover letters
-
-**Phase 2: Advanced Features**
-- Email integration for document sending
-- Payment processing for services store
-- Full dark mode implementation across all pages
-- Multi-language support
-
-**Phase 3: Optimization**
-- Advanced caching strategies
-- Progressive Web App (PWA) capabilities
-- Server-side rendering for SEO
-
----
-
-## See Also
-- **[[Skills-Deep-Dive]]** - Technical skills and proficiency levels
-- **[[Development-Workflow]]** - Development process and methodologies
-- **[[Code-Snippets]]** - Implementation examples
-- **[[Development-Environment]]** - Setup and configuration
-
----
-
-## References
-
-<sup>[1]</sup> Project repository: github.com/joevisualstoryteller/joevisualstoryteller (accessed October 2025)
-<sup>[2]</sup> Code metrics based on git repository statistics (October 2025)
-<sup>[3]</sup> Performance improvements measured through development velocity analysis
-
----
-
-**Categories**: React Applications | TypeScript Projects | Portfolio Sites | Web Development
-
-*This article was last updated on October 30, 2025*
-
-[[Home]] | [[Skills-Deep-Dive]] | [[Development-Workflow]]
+*Last updated November 2026.*

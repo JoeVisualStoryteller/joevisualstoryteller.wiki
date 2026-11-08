@@ -6,7 +6,7 @@
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px; width: 120px;">Primary Stack</th>
-    <td style="padding: 5px;">React, TypeScript, Tailwind CSS</td>
+    <td style="padding: 5px;">React, TypeScript, CSS design tokens</td>
   </tr>
   <tr>
     <th style="text-align: right; padding: 5px;">Experience Level</th>
@@ -52,17 +52,13 @@ This article provides a comprehensive inventory of technical skills, proficiency
 
 ### React & Ecosystem
 - **Experience Level**: Advanced
-- **Current Version**: React 19.2.0
+- **Current Version**: React 19.3
 - **Key Projects**:
-  - Professional Portfolio & Business Tools Suite (Production)
-  - Resume Builder with live preview
-  - Cover Letter Builder
-  - CRM Dashboard
+  - Portfolio site (production): see [[Project-Portfolio]]
 - **Specialties**:
   - Component architecture and composition patterns
   - State management (React Context, Hooks)
   - Performance optimization and memoization
-  - React Router v7 for complex navigation
   - Custom hooks for reusable logic
 - **Best Practices**:
   - Function components with hooks
@@ -81,25 +77,23 @@ This article provides a comprehensive inventory of technical skills, proficiency
   - Migration from JavaScript to TypeScript
 - **Project Applications**:
   - 100% TypeScript coverage in portfolio project
-  - Comprehensive interface definitions (Resume, Experience, Education)
-  - Type-safe PDF export utilities
+  - Typed content model (metrics, case studies, capabilities, navigation)
   - Strongly-typed React component props
 
 ### CSS & Styling
-- **Framework**: Tailwind CSS 3.4.17
+- **Approach**: Plain CSS with design tokens (CSS custom properties)
 - **Expertise**:
-  - Utility-first CSS methodology
+  - Design systems: a single token file as the source of truth
   - Responsive design patterns
-  - Mobile-first approach
-  - Custom theme configuration
+  - Reduced-motion and accessibility-aware styling
   - Component-specific styling
 
 ### Build Tools & Development
-- **Vite (rolldown-vite)**
+- **Vite 8**
   - Fast HMR (Hot Module Replacement)
   - Optimized production builds
   - Plugin ecosystem integration
-- **ESLint 9.36.0**
+- **ESLint 10**
   - TypeScript-aware linting
   - Custom rule configurations
   - Code quality enforcement
@@ -108,22 +102,9 @@ This article provides a comprehensive inventory of technical skills, proficiency
 
 ## Libraries & Tools
 
-### PDF Generation
-- **jsPDF 3.0.3** - PDF document creation
-- **html2canvas 1.4.1** - HTML to canvas rendering
-- **react-pdf/renderer 4.3.1** - React components for PDF
-- **Expertise**:
-  - Dual library approach for reliable exports
-  - Auto-generated filenames
-  - Error handling and fallback strategies
-  - Synchronized web and PDF rendering
-
-### UI & Icons
-- **react-icons 5.5.0** - Icon library with multiple icon packs
-- **React Router v7** - Client-side routing and navigation
-
-### Deployment
-- **gh-pages 6.3.0** - GitHub Pages deployment automation
+### Deployment & CI
+- **GitHub Actions** - CI checks and automatic GitHub Pages deployment
+- **Dependabot** - Automated dependency updates and security alerts
 - **Git & GitHub** - Version control and collaboration
 
 ---
@@ -177,11 +158,9 @@ This article provides a comprehensive inventory of technical skills, proficiency
   - Single Responsibility Principle
 - **Centralized Data Management**
   - Single source of truth pattern
-  - Reduced code duplication (60% reduction achieved)
   - Type-safe data structures
 - **DRY (Don't Repeat Yourself)**
-  - Eliminated 230+ lines of duplicate code
-  - Unified web and PDF rendering logic
+  - Shared content and design tokens instead of duplicated values
 
 ### Code Quality
 - **Type Safety**: 100% TypeScript coverage with strict mode
@@ -261,6 +240,6 @@ This article provides a comprehensive inventory of technical skills, proficiency
 
 **Categories**: Web Development | Programming Languages | Software Engineering | Technical Skills
 
-*This article was last updated on October 30, 2025*
+*This article was last updated in November 2026.*
 
 [[Home]] | [[Project-Portfolio]] | [[Development-Workflow]]

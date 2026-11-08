@@ -1,8 +1,8 @@
 # Social Media Accounts
 
 ## Professional Networks
-- **LinkedIn**: https://www.linkedin.com/in/JoeVisualStoryteller/
-- **GitHub**: https://github.com/joedunn123456789
+- **LinkedIn**: https://www.linkedin.com/in/josephdunn0423/
+- **GitHub**: https://github.com/JoeVisualStoryteller
 
 ## Social Platforms
 - **Twitter/X**:
